@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>skywriting</title>
+</head>
+<body>
+    <marquee id="title" direction="right">
+        <span style="border: 3px green solid">
+            .html skywriting.
+        </span>
+        <span>
+            -------------------- ✈︎
+        </span>
+    </marquee>
+    <marquee id="title" direction="left">
+        <span >
+            ☁︎ broadcast finite messages ☁︎
+        </span>
+    </marquee>
+    <br>
+    <div id="sky">
+    </div>
+    <div id="grass">
+    </div>
+    <br>
+    <p>july 2026</p>
+    <script type="module">
+        import { playhtml } from 'https://unpkg.com/playhtml';
+        playhtml.init({
+            cursors: {
+                enabled: true,
+            }
+        });
+    </script>
+
+</body>
+<script>
+    // add pixel grid
+    const sky = document.getElementById("sky");
+    let id = 0;
+    for (let y = 0; y < 40; y++) {
+        const horizontalDiv = document.createElement("div");
+        horizontalDiv.classList.add("horizontalDivs");
+        sky.appendChild(horizontalDiv);
+        for (let x = 0; x < 50; x++) {
+            const verticalDiv = document.createElement("div");
+            // playhtml stuff
+            verticalDiv.id = id;
+            verticalDiv.setAttribute("can-mirror", "");
+            //
+            verticalDiv.classList.add("skyPixel");
+            verticalDiv.addEventListener("mouseover", changeColour);
+            horizontalDiv.appendChild(verticalDiv);
+            id++;
+        }
+    }
+
+    let isMouseDown = false;
+    window.addEventListener('mousedown', () => {
+        isMouseDown = true;
+        console.log("mouse is down!")
+    });
+    window.addEventListener('mouseup', () => {
+        console.log("mouse is Up!")
+        isMouseDown = false;
+    });
+
+    function changeColour() {
+        if (isMouseDown == true) {
+            this.classList.add("writing");
+            this.style.opacity = 1;
+        } 
+    }
+
+    // degrade cloud pixels, s
+
+    setInterval(function() {
+        const clouds = document.querySelectorAll(".writing");
+        
+        clouds.forEach(element => {
+            
+            let opacity = parseFloat(element.style.opacity);
+            if (isNaN(opacity)) {
+                opacity = 1;
+            }
+            opacity -= 0.005;
+            if (opacity <= 0) {
+                element.classList.remove("writing");
+                element.style.opacity = "";
+            } else {
+                element.style.opacity = opacity;
+            }
+        });
+    }, 100);
+    
+    
+
+
+</script>
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+        background-color: orangered;
+        display: flex;
+        height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    #title {
+        color: green;
+        display: flex;
+        flex-direction: row;
+        font-size: 30px;
+    }
+    #sky {
+        width: 500px;
+        height: 400px;
+        background-color: skyblue;
+        display: flex;
+        flex-direction: column;
+    }
+    #grass {
+        width: 500px;
+        height: 100px;
+        background-color: green;
+    }
+    .horizontalDivs {
+        display: flex;
+        flex-direction: row;
+    }
+    .skyPixel {
+        width: 10px;
+        height: 10px;
+    }
+    /* .skyPixel:hover {
+        background-color: aliceblue;
+    } */
+    /* .skyPixel:hover {
+        background-color: black;
+    } */
+    .skyPixel.writing {
+        background-color: aliceblue;
+        opacity: 1;
+    }
+    .decaying {
+        background-color: aliceblue;
+    }
+    p {
+        color: green;
+        display: flex;
+        flex-direction: row;
+        font-size: 20px;
+    }
+</style>
